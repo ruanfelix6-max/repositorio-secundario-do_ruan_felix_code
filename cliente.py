@@ -113,6 +113,17 @@ def excluir_cliente(conexao):
     nome_cliente = cliente_selecionado[1]
     email_cliente = cliente_selecionado[2]
 
+    while True:
+        print(f'voce tem certeza absoluta que quer excluir o cliente {nome_cliente} com id {id_cliente}')
+        opc = input('digite s pra sim e n pra não').strip().lower()
+        if opc == 's':
+            break
+        elif opc == 'n':
+            print('exclusao encerada')
+            return 
+        else:
+            print('opção invalida digite somente s e n')
+
     with conexao.cursor() as cursor:
         sql = 'DELETE FROM cliente WHERE id_cliente = %s '
         cursor.execute(sql,(id_cliente,))

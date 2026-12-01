@@ -100,11 +100,22 @@ def excluir_produto(conexao):
     if produto_selecionado is False:
         return
     id_produto = produto_selecionado[0]
+
+    while True:
+        print(f'voce tem certeza absoluta que quer excluir o produto com id {id_produto}')
+        opc = input('digite s pra sim e n pra não').strip().lower()
+        if opc == 's':
+            break
+        elif opc == 'n':
+            print('exclusao encerada')
+            return 
+        else:
+            print('opção invalida digite somente s e n')
     
 
     with conexao.cursor() as cursor:
-            sql = 'DELETE FROM produto WHERE id_produto = %s '
-            cursor.execute(sql,(id_produto,))
+        sql = 'DELETE FROM produto WHERE id_produto = %s '
+        cursor.execute(sql,(id_produto,))
     conexao.commit()
     
     print(f'produto com id:{id_produto} foi excluido com sucesso')
